@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "tool_returncode": 0,
+  "ltx_cores": [
+    {
+      "name": "U_DEBUG/GEN_ILA.U_ILA_INFER",
+      "uuid": "2E7CE9DE75895167B834511DB1DBADFC",
+      "port_widths": [
+        1,
+        1,
+        1,
+        1,
+        32,
+        32,
+        16,
+        1,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "U_DEBUG/GEN_ILA.U_ILA_WAVE",
+      "uuid": "E18E80B012A957A9B880D6F7561D5CC2",
+      "port_widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        8,
+        13,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "bus_skew": "All reported checks MET",
+  "routed_nets": 13127,
+  "routing_errors": 0,
+  "drc_errors": 0,
+  "hardware_programmed": false,
+  "hardware_capture_performed": false,
+  "source_sha256": "433601bb333de0977137f21fead3527001dbde4b3b98a4f53e82126cfbf14819",
+  "files": {
+    "artifacts/build_manifest.json": "5dfed804edc896da1b2e85df62f2ed17a5855f22d246e7ade38697bf18d22e36",
+    "artifacts/bus_skew.rpt": "c5ceadd4922d216ccb378d06c61ade92f5ff0182724cdd6006e092fe4c34c278",
+    "artifacts/demo_routed.dcp": "92924b00709846d58fed322fbbfd22a83e18eb5880753050015878e9e64c6aff",
+    "artifacts/drc.rpt": "90fa7fe5db1c9ae88f5758f39d45b4fd56acdd2682ba1ce300373bfd611496ca",
+    "artifacts/implementation_summary.json": "199b52b28aaf899807275c1167c70b73a65e9a65cce1105df785c0d236b78192",
+    "artifacts/route_status.rpt": "82aaaf5e26341d7e8a167940b956f80aa35b49480aaf555c09b190269479e869",
+    "artifacts/timing.rpt": "d52e66c3bd3d8979dc05253bfe512fea84b76f58ee837b9e9cb6adc54d22b821",
+    "artifacts/utilization.rpt": "5a8cc6b0a768ef6860035d684b1ca7419eb416fd996070f707d4f47e933541fa",
+    "artifacts/vibration_ila_demo.bit": "e1e39554c8e3516a43aac3c1585057bebad89e674f26bd0d8b074b5640b6b6b2",
+    "artifacts/vibration_ila_demo.ltx": "cab6925049da83e8e6bf3e1cc183ac82f15ad878770f137a1b55b39e20057e1b"
+  }
+}

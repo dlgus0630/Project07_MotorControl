@@ -1,0 +1,10 @@
+# Preserve the exact bytes recorded in the upstream and build manifests.
+rtl/upstream/* -text
+data/* -text
+data/source/* -text
+artifacts/* -text
+captures/**/*.ila -text
+*.vhd text eol=lf
+*.tcl text eol=lf
+# The more specific upstream rule must override the generic VHDL rule.
+rtl/upstream/*.vhd -text

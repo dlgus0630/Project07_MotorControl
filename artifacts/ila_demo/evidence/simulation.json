@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-12-03T13:26:22.049828+00:00",
+  "source_sha256": "433601bb333de0977137f21fead3527001dbde4b3b98a4f53e82126cfbf14819",
+  "scope": "XSim RTL tests; hardware ILA capture not performed",
+  "tests": {
+    "tb_demo_system": "Note: TEST PASS tb_demo_system: measured integer results, 833/18 cycles, 20kHz 50/25/LOW, latch, rearm, reset",
+    "tb_debounced_input": "Note: TEST PASS tb_debounced_input: reject bounce, one pulse, release and repress",
+    "tb_demo_top": "Note: TEST PASS tb_demo_top: real input reset path preserves explicit OFF/ON arm"
+  }
+}

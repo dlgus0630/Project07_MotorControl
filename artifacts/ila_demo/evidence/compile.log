@@ -1,0 +1,48 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/vibration_types.vhd" into library xil_defaultlib
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/reset_sync.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'reset_sync'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/mac_pe_rtl.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'mac_pe'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/safety_supervisor_rtl.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'safety_supervisor'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/unsigned_divider_rtl.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'unsigned_divider'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/pwm_period_rtl.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'pwm_period'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/fft64_features_fsm.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'fft64_features'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/npu_2pe_fsm.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'npu_2pe'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/vibration_core_fsm.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'vibration_core'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/pid_controller_fsm.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'pid_fixed'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/encoder_quadrature_rtl.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'encoder_quadrature'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/encoder_speed_rtl.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'encoder_speed_hybrid'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/motor_run_control_rtl.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'motor_run_control'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/fourier_motor_struct.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'fourier_motor_impl'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/upstream/fourier_motor_control.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'fourier_motor_control'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/demo_types.vhd" into library xil_defaultlib
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/replay_memory.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'replay_memory'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/demo_sequence.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'demo_sequence'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/demo_system.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'demo_system'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/debounced_input.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'debounced_input'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/demo_debug.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'demo_debug'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/rtl/demo_top.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'demo_top'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/tb/tb_demo_system.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_demo_system'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/tb/tb_debounced_input.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_debounced_input'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/tb/tb_demo_top.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_demo_top'

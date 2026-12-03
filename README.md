@@ -1,14 +1,19 @@
 # Project07_MotorControl
 
-Basys3에서 JGB37-520 엔코더 DC 기어모터의 속도를 제어하고 정량적으로 검증하는 FPGA 프로젝트다. MATLAB에서
-연속시간 모터 모델과 제어기를 설계하고, 이를 10 ms 주기의 고정소수점 제어기와 20 kHz PWM으로
-변환해 Verilog-2001 RTL로 구현한다. MicroBlaze와 HDL Coder는 사용하지 않았다.
+Basys3에서 JGB37-520 엔코더 DC 기어모터의 속도를 제어한다. MATLAB에서 설계한 PI 제어기를
+Verilog-2001 RTL로 구현해 10 ms마다 엔코더 속도를 읽고 20 kHz PWM 듀티를 갱신한다.
+출력축 실측 속도는 목표 13.66 RPM에서 13.39 RPM, 목표 27.32 RPM에서 27.03 RPM이었다.
 
 ```text
 speed reference -> fixed-point controller -> saturation -> 20 kHz PWM -> L298N -> motor
                          ^                                           |
                          +--------- Hall encoder C1 feedback --------+
 ```
+
+| 프로젝트 | 입력과 출력 | 검증 자료 |
+|---|---|---|
+| [모터 속도 제어](laplace/rtl/) | Hall 엔코더 C1 → PI → PWM → 모터 | [실물 측정 기록](docs/HARDWARE_TEST_RESULTS.md) · [UART 속도 응답](artifacts/experiments/) |
+| [진동 분류·PWM ILA 시연](artifacts/ila_demo/README.md) | 저장된 진동 프레임 → VHDL FFT·NPU → 경고·듀티 제한·정지 | [XSim 시험 및 구현 보고서](artifacts/ila_demo/docs/BUILD_STATUS.md) · [ILA 실행·촬영 가이드](artifacts/ila_demo/docs/RECORDING_GUIDE.md) |
 
 ## 구현 내용
 
@@ -137,6 +142,14 @@ SW1부터 각각 약 13.66, 27.32, 40.97, 54.63, 68.29, 81.95, 95.61 RPM이다.
 두 운전점 모두 encoder 환산 속도와 출력축 실측 속도가 약 0.3% 이내로 일치했고 `LD1` fault는
 발생하지 않았다.
 
+### 27.32 → 40.97 RPM 속도 응답
+
+![하이브리드 엔코더 속도 추정기를 적용한 PI 폐루프 계단 응답 1회차](artifacts/experiments/hybrid_fixed_step_trial_01_response.png)
+
+UART로 기록한 첫 번째 시험에서 상승시간은 0.31 s, 2% 정착시간은 0.76 s였다.
+같은 조건으로 세 번 측정한 정착시간은 평균 0.82 s, 표준편차 0.05 s였다.
+[1회차 원시 CSV](artifacts/experiments/hybrid_fixed_step_trial_01.csv) · [1회차 지표](artifacts/experiments/hybrid_fixed_step_trial_01_metrics.csv) · [3회 집계](artifacts/experiments/hybrid_fixed_trials_summary.csv)
+
 ## 트러블슈팅
 
 ### Hybrid encoder estimator의 1-sample 속도 glitch (해결됨)
@@ -193,17 +206,35 @@ hybrid_fixed_step_trial_0{1,2,3}.csv`, 개별/집계 지표는 같은 폴더의 
 정상상태 오차는 baseline과 비슷한 수준으로 유지됐다. 저속 window-count 양자화가 정착시간 측정을
 왜곡한다는 hybrid estimator 도입 근거가 실측으로 확인됐다.
 
+## 별도 프로젝트 · 진동 분류와 PWM 안전 제어
+
+정상·이상 조건에서 기록한 64점 진동 프레임을 재생하면 FFT와 INT8 NPU가 매번 분류값을 계산한다.
+자동 시연은 정상 프레임 한 번에 이어 같은 이상 프레임을 세 번 입력한다. 추론용 ILA는 특징값과 분류 결과를, PWM용 ILA는 연속 이상 횟수와 출력 파형을 관측한다.
+
+| 입력 순서 | 안전 제어 | XSim에서 확인한 PWM |
+|---|---|---|
+| 정상 | 구동 허용 | 50%, 한 주기 50 µs 중 HIGH 25 µs |
+| 이상 1회 | 경고 | 50% 유지 |
+| 연속 이상 2회 | 듀티 제한 | 25%, HIGH 12.5 µs |
+| 연속 이상 3회 | 정지 래치 | LOW 유지 |
+
+시연 회로는 XSim 시험 3개를 통과했다. 두 ILA를 포함한 100 MHz 배치배선 결과는 setup WNS
+`+0.120 ns`, hold WHS `+0.057 ns`, LUT 9,863개, BRAM 23.5타일이다. 보드 영상과 ILA 화면은 촬영 전이다.
+[시연 코드와 입력 데이터](artifacts/ila_demo/) · [빌드 결과와 자원 사용률](artifacts/ila_demo/docs/BUILD_STATUS.md) · [보드 실행·촬영](artifacts/ila_demo/docs/RECORDING_GUIDE.md)
+
 ## Bitstream 사용
 
 - `artifacts/laplace_open_loop.bit`: 현재 실물 open-loop 시험용
 - `artifacts/laplace.bit`: 안전한 내부 plant 모드이며 실제 motor closed-loop용이 아님
-- `artifacts/laplace_pi_closed_loop.bit`: CPR 988.4 보정 최종 PI 실물 시험용
+- `artifacts/laplace_pi_closed_loop.bit`: CPR 988.4 보정 후 두 운전점의 실물 추종 시험용
 - `artifacts/laplace_pi_closed_loop_cpr771_obsolete.bit`: 첫 폐루프 시험 기록용, 재사용 금지
+- [laplace_pi_hybrid_telemetry.bit](artifacts/laplace_pi_hybrid_telemetry.bit) · 하이브리드 속도 추정기와 UART를 적용한 최종 PI 폐루프 시험용
+- [vibration_ila_demo.bit](artifacts/ila_demo/artifacts/vibration_ila_demo.bit) · 진동 재생 시연용. Hardware Manager에서 [같은 빌드의 LTX](artifacts/ila_demo/artifacts/vibration_ila_demo.ltx)를 사용한다.
 
 Open-loop bitstream의 SHA-256은
 `9bf58f6bfcd1f406bce613ec3f392c37465ec6198ddfbca1cf6781a89c0a8157`이다.
 CPR 771 설정의 첫 PI bitstream은 encoder 주파수 172.4 Hz에 수렴했지만 출력축은 10.47 RPM으로
-측정되어 calibration 오류를 발견하는 데 사용됐다. 최종 PI bitstream의 SHA-256은
+측정되어 calibration 오류를 발견하는 데 사용됐다. CPR 988.4 보정 PI bitstream의 SHA-256은
 `a21821031006dc9a44cc4a9703e4d758fd2462ef50669c21680d1d4955edaa37`이다.
 
 ## 검증 및 빌드
@@ -231,7 +262,8 @@ python3 tools/run.py open-loop-sim
 python3 tools/run.py open-loop-build
 ```
 
-외부 모드는 `vivado/laplace_config.tcl`에서 설정한다. 설정 또는 RTL을 변경하면 MATLAB과 XSim을
+외부 모드는 [laplace_config.tcl](vivado/laplace_config.tcl)에서 설정한다. PI 폐루프 설정은
+`closed_loop`, 엔코더 보정값은 `ENCODER_COUNTS_FULL_SCALE=18`이다. 설정 또는 RTL을 변경하면 MATLAB과 XSim을
 다시 실행해야 closed-loop build gate를 통과할 수 있다.
 
 정량 실험은 `tools/capture_telemetry.py`로 reference, speed, duty, integral 및 fault를 CSV에 기록하고
@@ -257,9 +289,5 @@ python3 tools/run.py open-loop-build
 | `vivado` | 프로젝트 생성, XSim 및 bitstream Tcl |
 | `docs` | 설계 규칙, 하드웨어 배선 및 실물 측정 기록 |
 | `artifacts` | bitstream, 구현 보고서, MATLAB 입력과 결과 |
+| [artifacts/ila_demo](artifacts/ila_demo/) | 독립 실행하는 VHDL 시연 프로젝트와 ILA 관측 도구 |
 | `HANDOFF.md` | 다음 작업자가 읽을 진행 기록 |
-
-현재 `vivado/laplace_config.tcl`에는 `closed_loop`와 `ENCODER_COUNTS_FULL_SCALE=18`이 적용돼
-있다. 기존 PI bitstream과 두 목표 속도의 실물 추종은 완료됐으며, UART가 포함된 새 소스는 전체
-MATLAB/XSim/Vivado gate를 다시 통과해야 한다. 석사 수준 확장 범위와 합격 기준은
-`docs/MASTERS_EXTENSION.md`에 정의했다.

@@ -1,0 +1,24 @@
+{
+  "part": "xc7a35tcpg236-1",
+  "clock_hz": 100000000,
+  "setup_slack_ns": 0.12,
+  "hold_slack_ns": 0.057,
+  "debug_cores": 3,
+  "status": "PASS",
+  "board": "Digilent Basys 3",
+  "tool": "Vivado 2024.2",
+  "timestamp_utc": "2026-12-03T13:44:14.853668+00:00",
+  "source_sha256": "433601bb333de0977137f21fead3527001dbde4b3b98a4f53e82126cfbf14819",
+  "input_kind": "Replay of original measured MPU-6500 frames",
+  "hardware_programmed": false,
+  "hardware_capture_performed": false,
+  "artifact_sha256": {
+    "vibration_ila_demo.bit": "e1e39554c8e3516a43aac3c1585057bebad89e674f26bd0d8b074b5640b6b6b2",
+    "vibration_ila_demo.ltx": "cab6925049da83e8e6bf3e1cc183ac82f15ad878770f137a1b55b39e20057e1b",
+    "demo_routed.dcp": "92924b00709846d58fed322fbbfd22a83e18eb5880753050015878e9e64c6aff",
+    "utilization.rpt": "5a8cc6b0a768ef6860035d684b1ca7419eb416fd996070f707d4f47e933541fa",
+    "timing.rpt": "d52e66c3bd3d8979dc05253bfe512fea84b76f58ee837b9e9cb6adc54d22b821",
+    "drc.rpt": "90fa7fe5db1c9ae88f5758f39d45b4fd56acdd2682ba1ce300373bfd611496ca",
+    "route_status.rpt": "82aaaf5e26341d7e8a167940b956f80aa35b49480aaf555c09b190269479e869"
+  }
+}

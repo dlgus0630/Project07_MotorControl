@@ -1,0 +1,116 @@
+{
+  "origin_repository": "https://github.com/dlgus0630/Project07_VibrationNPU",
+  "origin_commit": "a38aae74f4f56a4d3c7d3aa07da38bed7f603e1b",
+  "board": "Digilent Basys 3",
+  "part": "xc7a35tcpg236-1",
+  "files": {
+    "rtl/upstream/reset_sync.vhd": {
+      "original_path": "common/reset_sync.vhd",
+      "sha256": "c90f52860844976d6fe91231b6246f34422f2cf08be39ab26f4ab66b7ac22c17"
+    },
+    "rtl/upstream/vibration_types.vhd": {
+      "original_path": "fourier/vhdl/vibration_types.vhd",
+      "sha256": "d3823f7a0aa07eef9de048d818a90a1ac6e8095ba4a8fc7130f929dae2555d20"
+    },
+    "rtl/upstream/mac_pe_rtl.vhd": {
+      "original_path": "fourier/vhdl/mac_pe_rtl.vhd",
+      "sha256": "5cc3e6c6ad0496ce0d32ad73d81c7077e2138b584b51f6f5958a5f527f28d9bc"
+    },
+    "rtl/upstream/safety_supervisor_rtl.vhd": {
+      "original_path": "fourier/vhdl/safety_supervisor_rtl.vhd",
+      "sha256": "a91cd48da5596bb251422bee4491e5b689449e04f50118c6c601ac325ae6ba9a"
+    },
+    "rtl/upstream/unsigned_divider_rtl.vhd": {
+      "original_path": "fourier/vhdl/unsigned_divider_rtl.vhd",
+      "sha256": "81fdc269e6275ecc4cc9426f86b6d1c198eb04acbe4cebeec39c3ce38695ed19"
+    },
+    "rtl/upstream/pwm_period_rtl.vhd": {
+      "original_path": "fourier/vhdl/pwm_period_rtl.vhd",
+      "sha256": "dc7eeed4826fa1c5c6f805ea80486b6d75f7c238beb394eaf41f5dc3328150e0"
+    },
+    "rtl/upstream/fft64_features_fsm.vhd": {
+      "original_path": "fourier/vhdl/fft64_features_fsm.vhd",
+      "sha256": "26af0bb5b263dc031d6cfeb3aebc5819457802168a2ffba81dc242b695ae7692"
+    },
+    "rtl/upstream/npu_2pe_fsm.vhd": {
+      "original_path": "fourier/vhdl/npu_2pe_fsm.vhd",
+      "sha256": "8ae43cd7ef62a48edaf4441cb4c9e24c9dd18b3c985733378c5be546bf3b09c2"
+    },
+    "rtl/upstream/vibration_core_fsm.vhd": {
+      "original_path": "fourier/vhdl/vibration_core_fsm.vhd",
+      "sha256": "5489e590fab26fdf123a707c05759e374a66d6cae85c9a1af7fe32bb6a8eaca7"
+    },
+    "rtl/upstream/pid_controller_fsm.vhd": {
+      "original_path": "fourier/vhdl/pid_controller_fsm.vhd",
+      "sha256": "a05e33cb18c3f0999df95fa1bf56e49defc3b3b6d251a95dc6b5ad3509470efc"
+    },
+    "rtl/upstream/encoder_quadrature_rtl.vhd": {
+      "original_path": "fourier/vhdl/encoder_quadrature_rtl.vhd",
+      "sha256": "d27cb1d6ad90239a90db2d96f28107f192c8b0f6a015408d94fd0fae8f4551df"
+    },
+    "rtl/upstream/encoder_speed_rtl.vhd": {
+      "original_path": "fourier/vhdl/encoder_speed_rtl.vhd",
+      "sha256": "fcc62a85c09a95b319d8c6681bd4a960f8be37616e34fc1f5d18bf92bb1b05f0"
+    },
+    "rtl/upstream/motor_run_control_rtl.vhd": {
+      "original_path": "fourier/vhdl/motor_run_control_rtl.vhd",
+      "sha256": "744e7330e8af515e50f388a8fd7e3c888be1b93960feeca2dc322db7701c1ad3"
+    },
+    "rtl/upstream/fourier_motor_struct.vhd": {
+      "original_path": "fourier/vhdl/fourier_motor_struct.vhd",
+      "sha256": "cd3006a07c19495da152fe57ac1c6a71399393cf8cbc44acbff437801575f8f4"
+    },
+    "rtl/upstream/fourier_motor_control.vhd": {
+      "original_path": "fourier/vhdl/fourier_motor_control.vhd",
+      "sha256": "e74da6a7d51a12b6cb3b765578db7f8ff4ba2f318b6f7d5c3d8218daac9e5181"
+    },
+    "data/tw_re.mem": {
+      "original_path": "data/tw_re.mem",
+      "sha256": "b3883ca6c049e566ebc4d86fcdda8362b4b64c5e34c7e912b34db6a86e7a9e34"
+    },
+    "data/tw_im.mem": {
+      "original_path": "data/tw_im.mem",
+      "sha256": "afee13ebdc1ec0bd3f085e667098c426e6801bf3308eda80b05dbc4c3f608111"
+    },
+    "data/w0.mem": {
+      "original_path": "data/w0.mem",
+      "sha256": "751922f602aae66978205fd02b556803279668b6ad09170b385e5f5df0cee2d3"
+    },
+    "data/w1.mem": {
+      "original_path": "data/w1.mem",
+      "sha256": "b8aa98405132b7833d43b89ff65781940d5b431747d999a0680e361da89fb77a"
+    },
+    "data/bias.mem": {
+      "original_path": "data/bias.mem",
+      "sha256": "83cab0f6ce8038275eac453dc7f9ee744d60e6159bf4d0f41827a49003ca1bc0"
+    },
+    "data/shift.mem": {
+      "original_path": "data/shift.mem",
+      "sha256": "e3c0eb8d222a7f104323a5a0789c9fef978968b2b26f16f82da465b5701a2fe5"
+    },
+    "data/model.json": {
+      "original_path": "data/model.json",
+      "sha256": "4c2da96798771974971f90cebc6e3e90bb8b9b502d0dd133162246e1b46ec510"
+    },
+    "tools/reference_model.py": {
+      "original_path": "tools/model.py",
+      "sha256": "be07094ac85529e9f040be7efe05216d11177648ba9eed9fb9c21924463e0598"
+    },
+    "data/source/normal_50_03.csv": {
+      "original_path": "measurements/final_50pct/normal_50_03.csv",
+      "sha256": "5c54633a2b04906b88ca9e9d029780a6b40aaae6614638ac527c3134216c0172"
+    },
+    "data/source/normal_50_03.json": {
+      "original_path": "measurements/final_50pct/normal_50_03.json",
+      "sha256": "9a15bf96294b08b3cf9eeb6931052104dce855c3a77284885d062c8ab7ac003c"
+    },
+    "data/source/fault_ripple_03.csv": {
+      "original_path": "measurements/final_50pct/fault_ripple_03.csv",
+      "sha256": "ca41366b82d8a0669320c616ce9e41d6db6a553542503d692845c8a5df2c5465"
+    },
+    "data/source/fault_ripple_03.json": {
+      "original_path": "measurements/final_50pct/fault_ripple_03.json",
+      "sha256": "89150078b2434f5c3ec49f9005a36533102c046444b5b650dd35700b5abcc8fb"
+    }
+  }
+}

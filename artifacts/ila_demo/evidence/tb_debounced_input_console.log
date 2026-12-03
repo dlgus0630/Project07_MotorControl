@@ -1,0 +1,20 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Thu Dec  3 22:26:05 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_debounced_input/xsim_script.tcl
+# xsim {tb_debounced_input} -wdb {tb_debounced_input.wdb} -autoloadwcfg -tclbatch {/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/build/simulation/tb_debounced_input_run.tcl}
+Time resolution is 1 ps
+source /home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/build/simulation/tb_debounced_input_run.tcl
+## log_wave -r /
+## run all
+Note: TEST PASS tb_debounced_input: reject bounce, one pulse, release and repress
+Time: 640 ns  Iteration: 0  Process: /tb_debounced_input/stim_proc  File: /home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/tb/tb_debounced_input.vhd
+$stop called at time : 640 ns : File "/home/dlgus0630/Downloads/fpga_fourier_pid_v4/Project07_ILA_Demo/tb/tb_debounced_input.vhd" Line 43
+## quit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 22:26:10 2026...
