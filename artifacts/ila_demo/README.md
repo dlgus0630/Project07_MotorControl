@@ -1,39 +1,39 @@
 # Vibration NPU · ILA 시연 프로젝트
 
 기존 실측 프레임을 VHDL FFT·INT8 NPU에서 계산하고, 분류 결과에 따라
-PWM이 **50% → 경고 50% → 제한 25% → 래치 LOW**로 바뀌는 과정을 관측한다.
-이 폴더에서 시연 전용 bitstream과 ILA를 실행한다. 모터 PI 폐루프의 배선·실측 결과는 [MotorControl README](../../README.md)에 있다.
+PWM이 **50% → 경고 50% → 제한 25% → 래치 LOW**로 바뀌는 과정을 관측합니다.
+이 폴더에서 시연 전용 bitstream과 ILA를 실행합니다. 모터 PI 폐루프의 배선·실측 결과는 [MotorControl README](../../README.md)에 있습니다.
 
 ## 바로 시작
 
-보드에 바로 올릴 수 있는 [bitstream](artifacts/vibration_ila_demo.bit)과 [같은 빌드의 ILA 프로브 파일](artifacts/vibration_ila_demo.ltx)을 제공한다. 빌드 결과·자원·타이밍은
-[빌드 상태](docs/BUILD_STATUS.md), 촬영 순서는 [실행·촬영 가이드](docs/RECORDING_GUIDE.md)를 따른다.
+보드에 바로 올릴 수 있는 [bitstream](artifacts/vibration_ila_demo.bit)과 [같은 빌드의 ILA 프로브 파일](artifacts/vibration_ila_demo.ltx)을 제공합니다. 빌드 결과·자원·타이밍은
+[빌드 상태](docs/BUILD_STATUS.md), 촬영 순서는 [실행·촬영 가이드](docs/RECORDING_GUIDE.md)를 따릅니다.
 
-1. 보드를 USB 데이터 케이블로 PC에 연결하고 전원을 켠다.
-2. Vivado 2024.2의 Hardware Manager에서 **Open Target → Auto Connect**를 선택한다.
-3. Tcl Console에서 이 README가 있는 `Project07_MotorControl/artifacts/ila_demo` 폴더로 이동한 뒤 실행한다.
+1. 보드를 USB 데이터 케이블로 PC에 연결하고 전원을 켭니다.
+2. Vivado 2024.2의 Hardware Manager에서 **Open Target → Auto Connect**를 선택합니다.
+3. Tcl Console에서 이 README가 있는 `Project07_MotorControl/artifacts/ila_demo` 폴더로 이동한 뒤 실행합니다.
 
 ```tcl
 source vivado/hardware.tcl
 demo_hw::program
 ```
 
-4. SW0을 OFF에서 ON으로 바꾼다. LED0이 켜지면 구동 허용 상태다.
-5. 영상용 연속 관측을 시작하고 오른쪽 버튼 BTNR을 누른다.
+4. SW0을 OFF에서 ON으로 바꿉니다. LED0이 켜지면 구동 허용 상태입니다.
+5. 영상용 연속 관측을 시작하고 오른쪽 버튼 BTNR을 누릅니다.
 
 ```tcl
 demo_hw::live
 ```
 
-실제 ILA 데이터를 반복해서 읽어 PWM 화면을 갱신한다. 정상·경고·제한 상태를 각각 약 2초간 보여주고
-마지막에는 LOW 정지를 유지한다. 관측을 끝낼 때 실행한다.
+실제 ILA 데이터를 반복해서 읽어 PWM 화면을 갱신합니다. 정상·경고·제한 상태를 각각 약 2초간 보여주고
+마지막에는 LOW 정지를 유지합니다. 관측을 끝낼 때 실행합니다.
 
 ```tcl
 demo_hw::stop_live
 ```
 
-재시연은 SW0 OFF → ON으로 래치를 해제·재arm한 뒤 BTNR을 다시 누른다.
-`live`는 실제 보드 ILA 캡처를 갱신하는 명령이며, 각 원본 `.ila` 프레임을 `captures/`에 저장한다.
+재시연은 SW0 OFF → ON으로 래치를 해제·재arm한 뒤 BTNR을 다시 누릅니다.
+`live`는 실제 보드 ILA 캡처를 갱신하는 명령이며, 각 원본 `.ila` 프레임을 `captures/`에 저장합니다.
 
 ## 조작
 
@@ -46,8 +46,8 @@ demo_hw::stop_live
 | BTNR 오른쪽 버튼 | 정상 1회 → 이상 3회 자동 순서, 결과 사이 약 2초 |
 | BTNC 가운데 버튼 | 전체 회로 reset |
 
-BTNR 자동 순서는 SW1과 독립적이다. 정지 래치는 자동으로 풀리지 않는다.
-BTNU 수동 실행은 정지 후에도 가능하며, 정상 입력을 다시 계산해도 정지 래치가 유지되는 모습을 확인할 수 있다.
+BTNR 자동 순서는 SW1과 독립적입니다. 정지 래치는 자동으로 풀리지 않습니다.
+BTNU 수동 실행은 정지 후에도 가능하며, 정상 입력을 다시 계산해도 정지 래치가 유지되는 모습을 확인할 수 있습니다.
 
 | LED | 뜻 |
 |---|---|
@@ -71,9 +71,9 @@ ILA_WAVE: PWM·안전 32비트, 16,384 samples
 ILA_INFER: 입력 종류·계산 결과·처리 클럭 149비트, 2,048 samples
 ```
 
-`frame_fault`는 입력 ROM 선택이다. `class_id`는 실제 FFT·NPU 계산 결과다.
-모터 제어 회로의 요청은 2048/4096=50%로 고정하고 기존 안전 제한을 그대로 적용한다.
-재생 제어기가 100 ms마다 heartbeat를 공급하며 기존 watchdog timeout 500 ms를 유지한다.
+`frame_fault`는 입력 ROM 선택입니다. `class_id`는 실제 FFT·NPU 계산 결과입니다.
+모터 제어 회로의 요청은 2048/4096=50%로 고정하고 기존 안전 제한을 그대로 적용합니다.
+재생 제어기가 100 ms마다 heartbeat를 공급하며 기존 watchdog timeout 500 ms를 유지합니다.
 
 ## 입력과 예상 관측값
 
@@ -82,10 +82,10 @@ ILA_INFER: 입력 종류·계산 결과·처리 클럭 149비트, 2,048 samples
 | 정상 | `normal_50_03`, window 1 | 1,1,1,2 | 13,13,17,17 | 43,-47 | 0 |
 | 이상 | `fault_ripple_03`, window 0 | 3,1,3,4 | 0,0,0,0 | -61,60 | 1 |
 
-원본 검증 run에서 판정이 확인된 각 한 프레임을 시연 입력으로 선택했다.
-표본의 raw_x 64개와 모델 계수를 변경하지 않았다. 원본 CSV/메타데이터는 `data/source/`,
+원본 검증 run에서 판정이 확인된 각 한 프레임을 시연 입력으로 선택했습니다.
+표본의 raw_x 64개와 모델 계수를 변경하지 않았습니다. 원본 CSV/메타데이터는 `data/source/`,
 선택 근거·전체 샘플은 [selected_frames.json](data/selected_frames.json),
-기존 코드·계수의 출처와 해시는 [upstream_manifest.json](data/upstream_manifest.json)에 있다.
+기존 코드·계수의 출처와 해시는 [upstream_manifest.json](data/upstream_manifest.json)에 있습니다.
 
 | 신호 | 정상 입력 | 이상 입력 | 읽는 방법 |
 |---|---:|---:|---|
@@ -95,8 +95,8 @@ ILA_INFER: 입력 종류·계산 결과·처리 클럭 149비트, 2,048 samples
 | npu_cycles | 18 (`0x12`) | 18 (`0x12`) | unsigned 표시 권장 |
 | total_cycles | 833 (`0x341`) | 833 (`0x341`) | unsigned 표시 권장 |
 
-원본 실측 이상 조건은 32 Hz 토크 리플 주입 기록이다.
-시연에서는 해당 기록을 재생하며 센서·모터의 새로운 물리 응답은 입력으로 받지 않는다.
+원본 실측 이상 조건은 32 Hz 토크 리플 주입 기록입니다.
+시연에서는 해당 기록을 재생하며 센서·모터의 새로운 물리 응답은 입력으로 받지 않습니다.
 
 ## 코드 구조
 
@@ -114,8 +114,8 @@ ILA_INFER: 입력 종류·계산 결과·처리 클럭 149비트, 2,048 samples
 
 ## 다시 빌드
 
-Python 3.9 이상과 NumPy, Vivado 2024.2를 사용한다. `VIVADO_BIN`이 설정돼 있으면 그 설치 폴더를 사용하고,
-기본 경로는 `/tools/Xilinx/Vivado/2024.2/bin`이다. 별도 board preset 설치는 필요하지 않다.
+Python 3.9 이상과 NumPy, Vivado 2024.2를 사용합니다. `VIVADO_BIN`이 설정돼 있으면 그 설치 폴더를 사용하고,
+기본 경로는 `/tools/Xilinx/Vivado/2024.2/bin`입니다. 별도 board preset 설치는 필요하지 않습니다.
 
 ```bash
 python3 tools/demo_flow.py check
@@ -123,16 +123,16 @@ python3 tools/demo_flow.py sim
 python3 tools/demo_flow.py build
 ```
 
-현재 소스의 시뮬레이션 통과 지문이 있어야 build를 진행한다.
-setup/hold slack과 DRC 검사를 통과한 뒤 bit/LTX 쌍을 생성한다.
-Vivado 프로젝트는 `build/vivado/vibration_ila_demo.xpr`에 생성된다.
+현재 소스의 시뮬레이션 통과 지문이 있어야 build를 진행합니다.
+setup/hold slack과 DRC 검사를 통과한 뒤 bit/LTX 쌍을 생성합니다.
+Vivado 프로젝트는 `build/vivado/vibration_ila_demo.xpr`에 생성됩니다.
 
 ## 시험 환경과 캡처 출처
 
-실행 대상은 **Digilent Basys 3, Artix-7 XC7A35T-CPG236-1**, 보드 클럭은 100 MHz다.
-핀은 [Digilent 공식 XDC](https://github.com/Digilent/digilent-xdc/blob/master/Basys-3-Master.xdc)를 따른다.
-PWM 논리 출력은 JA1에도 연결한다. 내부 신호 시연에는 보드·USB 데이터 케이블·PC를 사용한다.
+실행 대상은 **Digilent Basys 3, Artix-7 XC7A35T-CPG236-1**, 보드 클럭은 100 MHz입니다.
+핀은 [Digilent 공식 XDC](https://github.com/Digilent/digilent-xdc/blob/master/Basys-3-Master.xdc)를 따릅니다.
+PWM 논리 출력은 JA1에도 연결합니다. 내부 신호 시연에는 보드·USB 데이터 케이블·PC를 사용합니다.
 
-촬영 화면 제목·설명은 [포트폴리오 캡션](docs/PORTFOLIO_CAPTIONS.md)의 기능 중심 문구를 사용할 수 있다.
-캡처의 시험 보드·bit/LTX 지문·시각·원본 데이터는 함께 보존한다.
-기존 Project07의 Zybo 계측 사진·CSV와 이번 재생 시연 자료는 각각의 출처를 따른다.
+촬영 화면 제목·설명은 [포트폴리오 캡션](docs/PORTFOLIO_CAPTIONS.md)의 기능 중심 문구를 사용할 수 있습니다.
+캡처의 시험 보드·bit/LTX 지문·시각·원본 데이터는 함께 보존합니다.
+기존 Project07의 Zybo 계측 사진·CSV와 이번 재생 시연 자료는 각각의 출처를 따릅니다.
