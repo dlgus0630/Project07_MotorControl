@@ -1,6 +1,6 @@
 <div align="center">
 
-# Project07_MotorControl | FPGA 모터 속도 제어 RTL 설계·검증
+# ⚙️ Basys3 FPGA 제어기 : 엔코더 기반 DC 모터 속도 제어 시스템
 
 ### Encoder-Based DC Motor Speed Control on an Artix-7 FPGA
 
