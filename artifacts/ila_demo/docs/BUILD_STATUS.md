@@ -30,4 +30,4 @@ Vivado 2024.2에서 XC7A35T-CPG236-1용 합성·배치배선·bitstream 생성�
 - [두 ILA의 실제 LTX 포트·UUID 검사](../evidence/implementation_audit.json)
 - [현재 소스의 XSim 3개 통과](../evidence/simulation.json)
 
-현재 보드 프로그램과 실제 ILA 캡처는 실행하지 않았다.
+2026년 12월 5일, 위 bit/LTX를 Basys3에 올려 두 ILA에서 PWM 상태 전이와 FFT·NPU 계산 결과를 확인했습니다. [실제 시연 자료](../README.md#실제-ila-시연-영상) · [캡처와 빌드 지문](../captures/2026-12-05/hardware_demo_verification.json)

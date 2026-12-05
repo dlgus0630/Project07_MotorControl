@@ -40,7 +40,7 @@ def check_artifacts():
 def record_capture(folder, experiment, part, core):
     check_artifacts()
     folder = Path(folder).resolve()
-    assert folder.is_relative_to(ROOT / 'captures')
+    folder.relative_to(ROOT / 'captures')
     raw_files = [folder / ('capture' + suffix) for suffix in ['.ila', '.csv', '.vcd']]
     assert all(path.is_file() and path.stat().st_size for path in raw_files)
     build = json.loads((ROOT / 'artifacts/build_manifest.json').read_text())

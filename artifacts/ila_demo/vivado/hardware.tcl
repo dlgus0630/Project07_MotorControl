@@ -88,7 +88,7 @@ namespace eval demo_hw {
       reset_hw_ila $core
       set_property CONTROL.DATA_DEPTH $depth $core
       set_property CONTROL.WINDOW_COUNT 1 $core
-      set_property CONTROL.CAPTURE_MODE ALWAYS $core
+      # These ILAs were built with continuous capture fixed to ALWAYS.
       set_property CONTROL.TRIGGER_CONDITION AND $core
       set_property CONTROL.TRIGGER_POSITION $position $core
       switch -- $experiment {
@@ -161,7 +161,6 @@ namespace eval demo_hw {
       reset_hw_ila $core
       set_property CONTROL.DATA_DEPTH 16384 $core
       set_property CONTROL.TRIGGER_POSITION 0 $core
-      set_property CONTROL.CAPTURE_MODE ALWAYS $core
       set live_folder [file join $root captures [clock format [clock seconds] -format %Y%m%d_%H%M%S]_live]
       if {[file exists $live_folder]} {error "Live folder already exists; retry after one second"}
       file mkdir $live_folder
@@ -219,7 +218,6 @@ namespace eval demo_hw {
          set live_timer {}
       }
       if {$was_active} {
-         catch {stop_hw_ila [core_for baseline]}
          puts "LIVE stopped: $live_frames real ILA frames saved in $live_folder"
       }
    }

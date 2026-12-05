@@ -1,0 +1,126 @@
+{
+  "board": "Digilent Basys 3 XC7A35T",
+  "capture_source": "Vivado Hardware Manager, two hardware ILAs",
+  "clock_hz": 100000000,
+  "input": "Archived measured MPU-6500 frames replayed from ROM",
+  "phases": {
+    "normal": {
+      "armed": 1,
+      "warning": 0,
+      "derated": 0,
+      "fault_latched": 0,
+      "requested_duty": 2048,
+      "consecutive": 0,
+      "fault_cause": 0,
+      "class_id": 0,
+      "stage": "normal",
+      "capture": "normal_50pct.ila",
+      "samples": 16384,
+      "pwm_period_cycles": 5000,
+      "pwm_high_cycles": 2500,
+      "source_capture": "20261205_190419_live/frame_0000.ila"
+    },
+    "warning": {
+      "armed": 1,
+      "warning": 1,
+      "derated": 0,
+      "fault_latched": 0,
+      "requested_duty": 2048,
+      "consecutive": 1,
+      "fault_cause": 0,
+      "class_id": 1,
+      "stage": "warning",
+      "capture": "warning_50pct.ila",
+      "samples": 16384,
+      "pwm_period_cycles": 5000,
+      "pwm_high_cycles": 2500,
+      "source_capture": "20261205_190842_live/frame_0000.ila"
+    },
+    "derated": {
+      "armed": 1,
+      "warning": 1,
+      "derated": 1,
+      "fault_latched": 0,
+      "requested_duty": 1024,
+      "consecutive": 2,
+      "fault_cause": 0,
+      "class_id": 1,
+      "stage": "derated",
+      "capture": "derated_25pct.ila",
+      "samples": 16384,
+      "pwm_period_cycles": 5000,
+      "pwm_high_cycles": 1250,
+      "source_capture": "20261205_190842_live/frame_0002.ila"
+    },
+    "latched": {
+      "armed": 0,
+      "warning": 0,
+      "derated": 0,
+      "fault_latched": 1,
+      "requested_duty": 2048,
+      "consecutive": 3,
+      "fault_cause": 1,
+      "class_id": 1,
+      "stage": "latched",
+      "capture": "latched_low.ila",
+      "samples": 16384,
+      "pwm_period_cycles": null,
+      "pwm_high_cycles": 0,
+      "source_capture": "20261205_190842_live/frame_0005.ila"
+    }
+  },
+  "inference": {
+    "capture": "inference/capture.ila",
+    "features": 33620225,
+    "hidden": 286330125,
+    "logits": 53547,
+    "class_id": 0,
+    "npu_cycles": 18,
+    "total_cycles": 833,
+    "start_sample": 128,
+    "done_sample": 962,
+    "source_capture": "20261205_190919_infer/capture.ila"
+  },
+  "source_video": "20261205_190842_live/vivado_automatic_demo.webm",
+  "edited_video": {
+    "file": "ila_demo_50_25_low.webm",
+    "duration_s": 10,
+    "segments": [
+      {
+        "capture": "20261205_190419_live/normal_pwm_50pct.webm",
+        "frames": 30
+      },
+      {
+        "capture": "20261205_190842_live/vivado_automatic_demo.webm",
+        "frames": 90
+      }
+    ],
+    "editing": "Two native Vivado screen-recording segments joined, without changing recorded waveforms."
+  },
+  "sha256": {
+    "ila_demo_50_25_low.webm": "c92ef4c642cb37153d21fd5bf361cfe23218a1b2994e87b31bd9f30046f0d055",
+    "vivado_normal_50pct.png": "b379ff9435fe2c17dae130ecb6158094f8cdab2e0cb9ab9cba20af746e2c7e5e",
+    "vivado_derated_25pct.png": "bce30d66dde7e97ea21128ab01a5d57b75bfa1dc3e0ecade8fb2671a22c6a061",
+    "vivado_latched_low.png": "a96d8368d46fddd17aeb6ec653e84ddd217ea1b26c6fb5a6c0cb2888a07f625b",
+    "inference/vivado_inference.png": "d152adeeec0db52fb9b3a32020e09832c216c8455e74306da3bfe9a4d086bfe8",
+    "normal_50pct.ila": "c051237c60f71e5600a7efa7031082531ceb0cb99bf95b30dabf4ed9f4832f41",
+    "warning_50pct.ila": "37126629dc44bbb478ac8821167a08182533f7c0fe349a7bd8bf50d12b49a3b2",
+    "derated_25pct.ila": "a1d8481de4f575be844fc7a41bdc59dbfb0be71d4465a3d45666803bbcbec7ba",
+    "latched_low.ila": "41b8f588ddcc05d5306a21ddf9d467095e932babd7ee07ca6740ec1e6e0016a3",
+    "inference/capture.ila": "3cfb2119cadceddac214f5435465ef772d11cc4e022dcc438b97f152f79ef634",
+    "inference/capture.csv": "dbd480821f95a79283e83c7687ce22e897a5f7d7b78bbca35f9cffaa52b005e8",
+    "inference/capture.vcd": "3379d8e582083b3ab4bf81ec36fd235ddad353eaf9fdae9b718915d5e85cbbc9",
+    "inference/capture_manifest.json": "d3cf4a2e2f377628572201407ab373339155372376053fe4989af5cd4df6c04b"
+  },
+  "capture_date_kst": "2026-12-05",
+  "vivado_version": "2024.2",
+  "build_manifest": "../../artifacts/build_manifest.json",
+  "build_artifact_sha256": {
+    "vibration_ila_demo.bit": "e1e39554c8e3516a43aac3c1585057bebad89e674f26bd0d8b074b5640b6b6b2",
+    "vibration_ila_demo.ltx": "cab6925049da83e8e6bf3e1cc183ac82f15ad878770f137a1b55b39e20057e1b"
+  },
+  "source_recording_sha256": {
+    "20261205_190419_live/normal_pwm_50pct.webm": "370a4c7a537d08480b602db9283e25e77b71f933db28f23e69cd0f068e4611fe",
+    "20261205_190842_live/vivado_automatic_demo.webm": "1bd0f81a0976d43b03f7c420b48be6460e31323b97b6574b21fbe0196a558128"
+  }
+}

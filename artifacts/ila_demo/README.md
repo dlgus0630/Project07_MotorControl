@@ -4,6 +4,23 @@
 PWM이 **50% → 경고 50% → 제한 25% → 래치 LOW**로 바뀌는 과정을 관측합니다.
 이 폴더에서 시연 전용 bitstream과 ILA를 실행합니다. 모터 PI 폐루프의 배선·실측 결과는 [MotorControl README](../../README.md)에 있습니다.
 
+## 실제 ILA 시연 영상
+
+2026년 12월 5일, 저장된 MPU-6500 실측 프레임을 Basys3의 ROM에서 재생하고 두 ILA로 내부 신호를 캡처했습니다. 10초 영상은 정상 구간과 BTNR 자동 시연 구간의 Vivado 화면 녹화를 이어 붙였습니다. [10초 시연 영상 (.webm)](captures/2026-12-05/ila_demo_50_25_low.webm)
+
+| 정상 50% | 연속 이상 2회, 25% 제한 | 연속 이상 3회, LOW 정지 |
+|---|---|---|
+| [![정상 50% PWM ILA 파형](captures/2026-12-05/vivado_normal_50pct.png)](captures/2026-12-05/vivado_normal_50pct.png) | [![25%로 제한된 PWM ILA 파형](captures/2026-12-05/vivado_derated_25pct.png)](captures/2026-12-05/vivado_derated_25pct.png) | [![정지 래치 뒤 PWM LOW가 유지되는 ILA 파형](captures/2026-12-05/vivado_latched_low.png)](captures/2026-12-05/vivado_latched_low.png) |
+
+| 단계 | 실제 ILA 판정 | PWM HIGH | 원본 |
+|---|---|---:|---|
+| 정상 | `class_id=0`, `armed=1` | 2,500샘플 · 25 µs | [정상 .ila](captures/2026-12-05/normal_50pct.ila) |
+| 첫 이상 | `warning=1`, 연속 이상 1회 | 2,500샘플 · 25 µs | [경고 .ila](captures/2026-12-05/warning_50pct.ila) |
+| 두 번째 이상 | `derated=1`, 요청 듀티 1024 | 1,250샘플 · 12.5 µs | [제한 .ila](captures/2026-12-05/derated_25pct.ila) |
+| 세 번째 이상 | `fault_latched=1`, `armed=0`, `fault_cause=1` | 캡처 16,384샘플 전체 LOW | [정지 .ila](captures/2026-12-05/latched_low.ila) |
+
+PWM의 한 주기는 100 MHz 관측 클럭 기준 **5,000샘플(50 µs, 20 kHz)**입니다. 정상 프레임의 FFT·NPU 추론 캡처에서는 기준 특징·은닉값·logits가 일치했고, **NPU 처리 18클럭**, **전체 추론 코어 카운터 833클럭**을 확인했습니다. [추론 파형](captures/2026-12-05/inference/vivado_inference.png) · [추론 원본 .ila](captures/2026-12-05/inference/capture.ila) · [검증 수치와 파일 지문](captures/2026-12-05/hardware_demo_verification.json)
+
 ## 바로 시작
 
 보드에 바로 올릴 수 있는 [bitstream](artifacts/vibration_ila_demo.bit)과 [같은 빌드의 ILA 프로브 파일](artifacts/vibration_ila_demo.ltx)을 제공합니다. 빌드 결과·자원·타이밍은

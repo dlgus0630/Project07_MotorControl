@@ -161,7 +161,7 @@ UART로 받은 **엔코더 환산 속도**에 100 ms 이동평균을 적용해 �
 | 프로젝트 | 확인할 내용 |
 |---|---|
 | [Project07_VibrationNPU](https://github.com/dlgus0630/Project07_VibrationNPU#readme) | 모터 제어 RTL을 확장한 Zybo Z7-20 통합 프로젝트. Zynq PS에서 센서를 읽고, AXI4-Lite와 듀얼 포트 BRAM으로 PL의 VHDL FFT·INT8 NPU 및 안전 제어와 연동합니다. |
-| [진동 분류·PWM ILA 시연](artifacts/ila_demo/README.md) | 64점 실측 프레임을 재생해 FFT·NPU 결과와 PWM을 관측하는 독립 VHDL 프로젝트. 정상 50% → 이상 1회 경고 → 연속 2회 25% → 연속 3회 LOW를 XSim에서 확인했습니다. [빌드 보고서](artifacts/ila_demo/docs/BUILD_STATUS.md) · [실행·촬영 가이드](artifacts/ila_demo/docs/RECORDING_GUIDE.md) |
+| [진동 분류·PWM ILA 시연](artifacts/ila_demo/README.md#실제-ila-시연-영상) | 64점 실측 프레임을 재생하는 독립 VHDL 프로젝트입니다. **정상 50% → 첫 이상 경고 → 연속 2회 25% → 연속 3회 LOW**를 실제 ILA에서 확인했습니다. [10초 시연 영상](artifacts/ila_demo/captures/2026-12-05/ila_demo_50_25_low.webm) · [빌드 보고서](artifacts/ila_demo/docs/BUILD_STATUS.md) · [실행·촬영 가이드](artifacts/ila_demo/docs/RECORDING_GUIDE.md) |
 
 <br>
 
